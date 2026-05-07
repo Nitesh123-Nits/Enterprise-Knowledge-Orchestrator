@@ -1,54 +1,96 @@
-# 🏢 Enterprise Data & Knowledge Orchestrator
+# 🏢 Enterprise Knowledge Orchestrator (EKO) v2.0
 
-This is a senior-level LangChain/LangGraph application demonstrating **Advanced Agentic Routing** and **Hybrid Data Retrieval**. 
+![Theme](https://img.shields.io/badge/Theme-Teal%20%26%20Dark%20Slate-20968b?style=for-the-badge)
+![Stack](https://img.shields.io/badge/Stack-React%20%7C%20FastAPI%20%7C%20LangGraph-blue?style=for-the-badge)
 
-## 🌟 Architecture Overview
+A production-grade, agentic AI platform that bridges the gap between **Structured Relational Data** (SQL) and **Unstructured Policy Documentation** (RAG). Built with a premium React frontend and a high-performance FastAPI backend.
 
-In a real-world enterprise, data doesn't live in just one place. It exists in structured SQL databases (employee records, sales metrics, financial data) and unstructured document stores (PDFs, HR manuals, technical docs). 
+---
 
-This project bridges that gap by using a **LangGraph ReAct Agent** as an intelligent orchestrator.
+## 🌟 Modern AI Architecture
 
-### 🧠 The Brain (Orchestrator Agent)
-The core of this application is a tool-calling ReAct agent powered by `gemini-flash-latest`. When a user asks a question, the agent does not guess. It parses the intent, selects the appropriate tool, queries the underlying database, interprets the result, and synthesizes a final answer.
+In complex enterprise environments, intelligence is often siloed. EKO breaks these siloes by using an autonomous **Supervisor Agent** (powered by LangGraph) that dynamically routes queries between specialized agents.
 
-### 🛠️ The Tools
-1. **SQL Database Agent Toolkit (`langchain_community.agent_toolkits.sql`)**
-   * Connects to a local SQLite database (`enterprise_data.db`).
-   * The Agent can autonomously run `SHOW TABLES`, read schemas, and execute `SELECT` queries to calculate sales, find employees, and aggregate data.
-2. **HR Policy Vector Store (FAISS RAG Toolkit)**
-   * Simulates an enterprise document management system.
-   * Text is split using `RecursiveCharacterTextSplitter`, embedded using Google's `gemini-embedding-2`, and stored in a FAISS vector database.
-   * The agent uses semantic similarity search to extract company rules and policies.
+### 🧠 The Intelligence Tier
+- **Supervisor Agent**: The orchestrator. Parses user intent and delegates tasks to specialized nodes.
+- **SQL Specialist**: Autonomously interacts with relational schemas to perform complex aggregations and data retrieval.
+- **RAG Specialist**: Uses semantic similarity search (FAISS) to extract granular details from enterprise policy documents (PDFs/TXTs).
+- **Analytics Agent**: Performs hybrid reasoning by combining data from both SQL and RAG tiers to answer multi-dimensional business questions.
 
-## 🚀 Why this is a Senior-Level Showcase
-Most AI projects are simple "wrappers" around an LLM API. This project demonstrates:
-* **Complex Decision Making**: The agent dynamically decides whether to write SQL, perform vector searches, or do *both sequentially* to answer complex prompts.
-* **Data Engineering**: Integration with `SQLAlchemy` for relational data.
-* **Modern Frameworks**: Utilizes `langgraph.prebuilt.create_react_agent`, which is the industry standard for stateful AI workflows, replacing the deprecated `AgentExecutor`.
-* **Security & Transparency**: The Streamlit UI exposes the agent's internal "Thought Traces", showing exactly which SQL queries it ran and which RAG vectors it retrieved.
+---
 
-## 📁 Project Structure
-* `database/setup_db.py`: A script that creates the `enterprise_data.db` SQLite database and injects mock sales/employee data.
-* `core.py`: The backend engine. Defines the FAISS Vector DB, the SQL toolkit, and builds the LangGraph ReAct agent.
-* `app.py`: The Streamlit frontend providing the chat interface and the trace expander UI.
-* `.env`: Environment variables (`GOOGLE_API_KEY`).
-* `requirements.txt`: Python dependencies.
+## 💻 Premium Full-Stack Experience
 
-## 💻 How to Run
-1. Navigate to the project directory:
-   ```bash
-   cd enterprise-knowledge-orchestrator
-   ```
-2. Initialize the SQLite Database:
-   ```bash
-   python database/setup_db.py
-   ```
-3. Run the Streamlit Application:
-   ```bash
-   streamlit run app.py
-   ```
+### 🎨 Frontend (React + Tailwind)
+- **Command Center**: A sleek, dark-mode interface with glassmorphism effects and Framer Motion animations.
+- **Orchestration Trace Inspector**: Real-time visualization of the agent's "Thought Chain"—see exactly which SQL queries were run and which document chunks were retrieved.
+- **Database Manager**: Full CRUD interface for managing the underlying SQLite enterprise data.
+- **Knowledge Matrix**: Drag-and-drop document upload with automatic vector indexing.
 
-## 🧪 Example Prompts to Test
-Try asking questions that require merging both data sources to see the orchestrator shine:
-* *"Who is our top salesperson and what is the maximum amount they can expense for meals while traveling?"* (Requires SQL for sales + RAG for expense policy).
-* *"How many employees are in the Sales department, and how many days of remote work are they allowed?"* (Requires SQL for employee count + RAG for remote policy).
+### ⚡ Backend (FastAPI + LangChain)
+- **Asynchronous Execution**: High-concurrency agentic workflows.
+- **LangGraph Flows**: State-managed agent transitions replacing legacy linear chains.
+- **Vector Storage**: Local-first FAISS indexing for ultra-fast semantic retrieval.
+
+---
+
+## 🚀 Quick Start
+
+### 1. Prerequisites
+- Python 3.9+
+- Node.js & npm
+- Google Gemini API Key
+
+### 2. Backend Setup
+```bash
+cd enterprise-knowledge-orchestrator
+# Create .env and add GOOGLE_API_KEY
+python -m venv venv
+source venv/bin/activate  # Or venv\Scripts\activate on Windows
+pip install -r requirements.txt
+python database/setup_db.py  # Initialize mock data
+python server.py             # Starts FastAPI on port 8000
+```
+
+### 3. Frontend Setup
+```bash
+cd frontend
+npm install
+npm run dev                 # Starts Vite on port 5173
+```
+
+---
+
+## 📂 Project Structure
+
+```text
+├── agents/              # LangGraph Agent nodes (SQL, RAG, Analytics)
+├── core/                # LLM configuration and Memory systems
+├── data/                # Vector store and SQL toolkit logic
+├── database/            # SQLite setup and mock data injection
+├── documents/           # Source files for the Knowledge Matrix
+├── frontend/            # React + Tailwind Source
+│   ├── src/App.jsx      # Main UI Logic
+│   └── tailwind.config  # Custom Teal & Dark Slate Theme
+└── server.py            # Main FastAPI Entry Point
+```
+
+---
+
+## 🧪 Hybrid Intelligence Examples
+
+EKO excels at queries that require "joining" documents with databases:
+
+> *"Who is our top salesperson this quarter, and what is the maximum they can spend on a client dinner according to the 2026 expense policy?"*
+- **SQL Agent**: Finds the top performer by summing sales records.
+- **RAG Agent**: Finds the $150 limit in `expense_guidelines.txt`.
+- **Analytics Agent**: Merges the findings into a coherent business response.
+
+---
+
+## 🛡️ Security & Scalability
+- **Data Privacy**: Local vector store and local SQLite database ensures sensitive data stays in your environment.
+- **Extensible Agents**: Add new tools or agents (e.g., Jira, Slack, Salesforce) by simply defining new nodes in the LangGraph supervisor.
+
+---
+Built with ❤️ for Advanced Agentic Coding.
