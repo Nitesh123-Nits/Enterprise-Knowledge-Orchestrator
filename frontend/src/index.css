@@ -1,0 +1,77 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --accent: #20968b;
+  --accent-glow: rgba(32, 150, 139, 0.3);
+}
+
+@layer base {
+  body {
+    @apply font-sans antialiased;
+    overflow: hidden;
+  }
+}
+
+@layer components {
+  .glass-panel {
+    @apply bg-slate-900/50 backdrop-blur-xl border border-white/10;
+  }
+  
+  .btn-primary {
+    @apply bg-primary hover:bg-indigo-500 text-white font-semibold py-2 px-4 rounded-xl transition-all shadow-lg shadow-indigo-500/20 active:scale-95;
+  }
+
+  .nav-item {
+    @apply flex items-center gap-3 px-4 py-3 rounded-xl transition-all;
+  }
+}
+
+/* Custom scrollbar for message area */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 6px;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+  @apply bg-transparent;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  @apply rounded-full transition-colors;
+  background-color: rgba(148, 163, 184, 0.2);
+}
+.dark .custom-scrollbar::-webkit-scrollbar-thumb {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+/* Animations */
+.animate-glow {
+  animation: glow 3s ease-in-out infinite;
+}
+
+@keyframes glow {
+  0%, 100% { filter: drop-shadow(0 0 10px rgba(99, 102, 241, 0.3)); }
+  50% { filter: drop-shadow(0 0 25px rgba(99, 102, 241, 0.6)); }
+}
+
+.markdown-body {
+  @apply leading-relaxed text-[15px] transition-colors duration-500;
+}
+
+.dark-markdown {
+  @apply text-slate-300;
+}
+.dark-markdown strong { @apply text-white font-bold; }
+.dark-markdown code { @apply bg-slate-800/80 text-primary; }
+
+.light-markdown {
+  @apply text-slate-700;
+}
+.light-markdown strong { @apply text-slate-900 font-bold; }
+.light-markdown code { @apply bg-slate-100 text-primary; }
+
+.markdown-body code {
+  @apply px-1.5 py-0.5 rounded font-mono text-[13px] border border-transparent;
+}
+.markdown-body ul, .markdown-body ol {
+  @apply ml-6 my-2 list-disc;
+}

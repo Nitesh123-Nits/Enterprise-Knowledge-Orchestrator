@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Enterprise Knowledge Orchestrator v2.0 — Architecture</title>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0e1a; --bg2: #111827; --bg3: #1a2235;
+    --accent: #6366f1; --accent2: #22d3ee; --accent3: #a78bfa;
+    --green: #10b981; --orange: #f59e0b; --red: #ef4444;
+    --text: #e2e8f0; --muted: #94a3b8; --border: #1e293b;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:var(--bg); color:var(--text); font-family:'Inter',sans-serif; line-height:1.6; }
+
+  /* NAV */
+  nav { position:sticky; top:0; z-index:100; background:rgba(10,14,26,0.9); backdrop-filter:blur(12px); border-bottom:1px solid var(--border); padding:0 2rem; display:flex; align-items:center; justify-content:space-between; height:60px; }
+  nav .logo { font-size:1rem; font-weight:700; background:linear-gradient(135deg,var(--accent),var(--accent2)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
+  nav ul { display:flex; gap:1.5rem; list-style:none; }
+  nav a { color:var(--muted); text-decoration:none; font-size:0.85rem; font-weight:500; transition:color 0.2s; }
+  nav a:hover { color:var(--text); }
+
+  /* HERO */
+  .hero { padding:5rem 2rem 3rem; text-align:center; background:radial-gradient(ellipse at 50% 0%, rgba(99,102,241,0.15) 0%, transparent 70%); }
+  .badge { display:inline-block; background:rgba(99,102,241,0.15); border:1px solid rgba(99,102,241,0.4); color:var(--accent3); padding:0.3rem 1rem; border-radius:99px; font-size:0.75rem; font-weight:600; letter-spacing:0.1em; text-transform:uppercase; margin-bottom:1.5rem; }
+  .hero h1 { font-size:clamp(2rem,5vw,3.5rem); font-weight:800; line-height:1.1; margin-bottom:1rem; }
+  .hero h1 span { background:linear-gradient(135deg,var(--accent),var(--accent2)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
+  .hero p { color:var(--muted); font-size:1.1rem; max-width:650px; margin:0 auto 2rem; }
+  .hero-tags { display:flex; gap:0.75rem; justify-content:center; flex-wrap:wrap; }
+  .tag { background:var(--bg3); border:1px solid var(--border); padding:0.3rem 0.9rem; border-radius:6px; font-size:0.8rem; color:var(--muted); font-family:'JetBrains Mono',monospace; }
+
+  /* SECTIONS */
+  .section { padding:4rem 2rem; max-width:1200px; margin:0 auto; }
+  .section-label { display:flex; align-items:center; gap:0.75rem; margin-bottom:2.5rem; }
+  .section-num { width:32px; height:32px; border-radius:8px; background:linear-gradient(135deg,var(--accent),var(--accent3)); display:flex; align-items:center; justify-content:center; font-size:0.8rem; font-weight:700; }
+  .section-label h2 { font-size:1.6rem; font-weight:700; }
+  .divider { border:none; border-top:1px solid var(--border); margin:0; }
+
+  /* CARDS */
+  .cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:1.25rem; margin-bottom:2rem; }
+  .card { background:var(--bg2); border:1px solid var(--border); border-radius:12px; padding:1.5rem; transition:border-color 0.2s, transform 0.2s; }
+  .card:hover { border-color:var(--accent); transform:translateY(-2px); }
+  .card-icon { font-size:1.8rem; margin-bottom:0.75rem; }
+  .card h3 { font-size:1rem; font-weight:600; margin-bottom:0.5rem; }
+  .card p { color:var(--muted); font-size:0.875rem; }
+
+  /* DIAGRAM BOX */
+  .diagram-box { background:var(--bg2); border:1px solid var(--border); border-radius:12px; padding:2rem; margin-bottom:2rem; overflow-x:auto; }
+  .diagram-label { font-size:0.75rem; font-weight:600; color:var(--accent2); text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; }
+
+  /* TABLE */
+  .tbl-wrap { overflow-x:auto; margin-bottom:2rem; }
+  table { width:100%; border-collapse:collapse; font-size:0.875rem; }
+  th { background:var(--bg3); color:var(--muted); font-weight:600; text-align:left; padding:0.75rem 1rem; font-size:0.75rem; text-transform:uppercase; letter-spacing:0.05em; }
+  td { padding:0.75rem 1rem; border-top:1px solid var(--border); }
+  tr:hover td { background:var(--bg3); }
+  code { font-family:'JetBrains Mono',monospace; background:rgba(99,102,241,0.12); color:var(--accent3); padding:0.15rem 0.4rem; border-radius:4px; font-size:0.8rem; }
+
+  /* PHASE STEPS */
+  .phases { display:grid; gap:1rem; }
+  .phase { background:var(--bg2); border:1px solid var(--border); border-radius:12px; padding:1.25rem 1.5rem; display:flex; gap:1.25rem; align-items:flex-start; }
+  .phase-num { min-width:36px; height:36px; border-radius:8px; display:flex; align-items:center; justify-content:center; font-weight:700; font-size:0.85rem; }
+  .ph1 { background:rgba(99,102,241,0.2); color:var(--accent); }
+  .ph2 { background:rgba(34,211,238,0.2); color:var(--accent2); }
+  .ph3 { background:rgba(167,139,250,0.2); color:var(--accent3); }
+  .ph4 { background:rgba(16,185,129,0.2); color:var(--green); }
+  .phase h3 { font-size:0.95rem; font-weight:600; margin-bottom:0.25rem; }
+  .phase p { color:var(--muted); font-size:0.85rem; }
+  .phase-files { display:flex; flex-wrap:wrap; gap:0.4rem; margin-top:0.5rem; }
+  .file-badge { background:var(--bg3); border:1px solid var(--border); padding:0.15rem 0.6rem; border-radius:4px; font-size:0.75rem; font-family:'JetBrains Mono',monospace; color:var(--muted); }
+
+  /* DECISION TABLE */
+  .decision-row td:first-child { color:var(--accent2); font-weight:500; }
+
+  /* FOOTER */
+  footer { text-align:center; padding:2rem; color:var(--muted); font-size:0.8rem; border-top:1px solid var(--border); }
+
+  .mermaid { background:transparent !important; }
+  svg { max-width:100%; }
+</style>
+</head>
+<body>
+
+<nav>
+  <span class="logo">🏢 EKO v2.0</span>
+  <ul>
+    <li><a href="#hld">HLD</a></li>
+    <li><a href="#lld">LLD</a></li>
+    <li><a href="#schema">Schema</a></li>
+    <li><a href="#agents">Agents</a></li>
+    <li><a href="#roadmap">Roadmap</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="badge">Architecture Document · v2.0</div>
+  <h1>Enterprise <span>Knowledge Orchestrator</span></h1>
+  <p>A production-grade multi-agent AI platform merging structured SQL databases with unstructured document intelligence via LangGraph.</p>
+  <div class="hero-tags">
+    <span class="tag">Python</span><span class="tag">LangChain</span><span class="tag">LangGraph</span>
+    <span class="tag">Gemini</span><span class="tag">FAISS</span><span class="tag">SQLite</span><span class="tag">Streamlit</span>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- WHAT CHANGES -->
+<div class="section">
+  <div class="section-label"><div class="section-num">★</div><h2>v1.0 → v2.0 Upgrades</h2></div>
+  <div class="cards">
+    <div class="card"><div class="card-icon">📄</div><h3>Real Document Store</h3><p>4 enterprise policy TXT files replace inline Python string. Supports PDF upload.</p></div>
+    <div class="card"><div class="card-icon">💾</div><h3>Persistent FAISS</h3><p>Vector index saved to disk. No re-embedding on every restart. Incremental updates.</p></div>
+    <div class="card"><div class="card-icon">🗄️</div><h3>Rich Database</h3><p>6 tables, 20 employees, departments, projects, performance reviews vs 2 tables / 4 rows.</p></div>
+    <div class="card"><div class="card-icon">🧠</div><h3>Multi-Agent System</h3><p>Supervisor routes to SQL Specialist, RAG Specialist, and Analytics Agent instead of one ReAct loop.</p></div>
+    <div class="card"><div class="card-icon">💬</div><h3>Conversation Memory</h3><p>Sliding-window chat history for natural multi-turn conversations. Context stays relevant.</p></div>
+    <div class="card"><div class="card-icon">📊</div><h3>Advanced UI</h3><p>Sidebar analytics, agent trace timeline, source attribution, live system stats.</p></div>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- HLD -->
+<div class="section" id="hld">
+  <div class="section-label"><div class="section-num">1</div><h2>High-Level Design</h2></div>
+
+  <div class="diagram-box">
+    <div class="diagram-label">System Architecture — 3-Layer Design</div>
+    <div class="mermaid">
+graph TB
+    subgraph FE["🖥️ Frontend Layer"]
+        UI["Streamlit App"]
+        SIDEBAR["Sidebar Analytics"]
+        TRACES["Trace Timeline"]
+    end
+    subgraph ORC["🧠 Orchestration Layer"]
+        SUP["Supervisor Agent<br/>LangGraph Router"]
+        SQL_A["SQL Specialist"]
+        RAG_A["RAG Specialist"]
+        ANA["Analytics Agent"]
+    end
+    subgraph DATA["🗄️ Data Layer"]
+        DB[("SQLite DB<br/>6 Tables")]
+        FAISS[("FAISS Index<br/>Persistent")]
+        DOCS["documents/<br/>PDF · TXT"]
+    end
+    UI --> SUP
+    SUP -->|sql_query| SQL_A
+    SUP -->|knowledge_query| RAG_A
+    SUP -->|hybrid_query| ANA
+    SQL_A --> DB
+    RAG_A --> FAISS
+    ANA --> SQL_A & RAG_A
+    DOCS -->|ingest| FAISS
+    SUP --> TRACES
+    </div>
+  </div>
+
+  <div class="diagram-box">
+    <div class="diagram-label">Data Flow — Query Routing Sequence</div>
+    <div class="mermaid">
+sequenceDiagram
+    actor User
+    participant UI as Streamlit UI
+    participant SUP as Supervisor
+    participant SQL as SQL Agent
+    participant RAG as RAG Agent
+    participant ANA as Analytics Agent
+
+    User->>UI: "Who is top seller and what is the meal reimbursement limit?"
+    UI->>SUP: query + chat history
+    Note over SUP: classify → hybrid_query
+    SUP->>ANA: delegate hybrid
+    ANA->>SQL: get top salesperson
+    SQL-->>ANA: Charlie Brown $33k
+    ANA->>RAG: search meal reimbursement policy
+    RAG-->>ANA: "$50/day per expense_guidelines.txt"
+    ANA-->>SUP: merged answer
+    SUP-->>UI: answer + full trace
+    UI-->>User: response + expandable trace
+    </div>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- LLD -->
+<div class="section" id="lld">
+  <div class="section-label"><div class="section-num">2</div><h2>Low-Level Design — Project Structure</h2></div>
+  <div class="diagram-box">
+    <div class="diagram-label">Directory Layout</div>
+    <pre style="font-family:'JetBrains Mono',monospace;font-size:0.82rem;color:var(--text);line-height:1.8">
+enterprise-knowledge-orchestrator/
+├── app.py                        <span style="color:var(--muted);"># Streamlit UI — chat, sidebar, traces</span>
+├── core/
+│   ├── config.py                 <span style="color:var(--muted);"># Constants, model names, paths</span>
+│   ├── llm.py                    <span style="color:var(--muted);"># Gemini LLM + Embedding init</span>
+│   └── memory.py                 <span style="color:var(--muted);"># Sliding-window conversation memory</span>
+├── agents/
+│   ├── supervisor.py             <span style="color:var(--muted);"># LangGraph router + state graph</span>
+│   ├── sql_agent.py              <span style="color:var(--muted);"># SQLDatabaseToolkit specialist</span>
+│   ├── rag_agent.py              <span style="color:var(--muted);"># FAISS retrieval specialist</span>
+│   └── analytics_agent.py       <span style="color:var(--muted);"># Cross-source hybrid agent</span>
+├── data/
+│   ├── vector_store.py           <span style="color:var(--muted);"># FAISS manager (build/load/search)</span>
+│   ├── document_loader.py        <span style="color:var(--muted);"># PDF + TXT ingestion pipeline</span>
+│   └── sql_toolkit.py            <span style="color:var(--muted);"># SQLAlchemy DB wrapper</span>
+├── database/
+│   ├── setup_db.py               <span style="color:var(--muted);"># Schema + seed 6 tables</span>
+│   └── enterprise_data.db
+├── documents/                    <span style="color:var(--muted);"># RAG source documents</span>
+│   ├── hr_policy_2026.txt
+│   ├── expense_guidelines.txt
+│   ├── remote_work_policy.txt
+│   └── security_handbook.txt
+└── faiss_index/                  <span style="color:var(--muted);"># Persisted vector index</span>
+    ├── index.faiss
+    └── index.pkl</pre>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- SCHEMA -->
+<div class="section" id="schema">
+  <div class="section-label"><div class="section-num">3</div><h2>Database Schema</h2></div>
+  <div class="diagram-box">
+    <div class="diagram-label">Entity Relationship Diagram — 6 Tables</div>
+    <div class="mermaid">
+erDiagram
+    EMPLOYEES {
+        int id PK
+        string name
+        string email
+        string department
+        string role
+        int salary
+        string hire_date
+        int manager_id FK
+    }
+    DEPARTMENTS {
+        int id PK
+        string name
+        string head
+        int budget
+        string location
+    }
+    SALES {
+        int id PK
+        int employee_id FK
+        string product
+        string client
+        float amount
+        string region
+        string sale_date
+    }
+    PROJECTS {
+        int id PK
+        string name
+        string status
+        float budget_allocated
+        string deadline
+    }
+    PROJECT_ASSIGNMENTS {
+        int id PK
+        int project_id FK
+        int employee_id FK
+        string role_in_project
+        int hours_per_week
+    }
+    PERFORMANCE_REVIEWS {
+        int id PK
+        int employee_id FK
+        int reviewer_id FK
+        int rating
+        string review_period
+    }
+
+    DEPARTMENTS ||--o{ EMPLOYEES : contains
+    EMPLOYEES ||--o{ SALES : makes
+    EMPLOYEES ||--o{ PROJECT_ASSIGNMENTS : "assigned to"
+    EMPLOYEES ||--o{ PERFORMANCE_REVIEWS : receives
+    PROJECTS ||--o{ PROJECT_ASSIGNMENTS : has
+    </div>
+  </div>
+
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Table</th><th>Rows</th><th>Key Purpose</th></tr></thead>
+      <tbody>
+        <tr><td><code>employees</code></td><td>20</td><td>Core employee records with hierarchy</td></tr>
+        <tr><td><code>departments</code></td><td>5</td><td>Org units, budgets, locations</td></tr>
+        <tr><td><code>sales</code></td><td>30</td><td>Revenue by employee, product, region</td></tr>
+        <tr><td><code>projects</code></td><td>8</td><td>Active/completed projects with budgets</td></tr>
+        <tr><td><code>project_assignments</code></td><td>25</td><td>Employee-to-project mapping, hours</td></tr>
+        <tr><td><code>performance_reviews</code></td><td>15</td><td>Annual ratings and feedback</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- AGENTS -->
+<div class="section" id="agents">
+  <div class="section-label"><div class="section-num">4</div><h2>Agent Architecture</h2></div>
+  <div class="diagram-box">
+    <div class="diagram-label">LangGraph Multi-Agent State Machine</div>
+    <div class="mermaid">
+stateDiagram-v2
+    [*] --> Supervisor
+    Supervisor --> SQLAgent : sql_query
+    Supervisor --> RAGAgent : knowledge_query
+    Supervisor --> AnalyticsAgent : hybrid_query
+    state SQLAgent {
+        ListTables --> InspectSchema
+        InspectSchema --> ExecuteSQL
+        ExecuteSQL --> InterpretResult
+    }
+    state RAGAgent {
+        ReformulateQuery --> SemanticSearch
+        SemanticSearch --> SynthesizeAnswer
+    }
+    state AnalyticsAgent {
+        DecomposeQuestion --> CallSQL
+        CallSQL --> CallRAG
+        CallRAG --> MergeInsights
+    }
+    SQLAgent --> FinalAnswer
+    RAGAgent --> FinalAnswer
+    AnalyticsAgent --> FinalAnswer
+    FinalAnswer --> [*]
+    </div>
+  </div>
+
+  <div class="cards">
+    <div class="card">
+      <div class="card-icon">🎯</div>
+      <h3>Supervisor Agent</h3>
+      <p>Classifies intent using LLM. Routes to SQL, RAG, or Analytics. Manages memory and final response formatting.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">🗃️</div>
+      <h3>SQL Specialist</h3>
+      <p>Wraps <code>SQLDatabaseToolkit</code>. Autonomously discovers schema, writes queries, interprets results in plain English.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">📚</div>
+      <h3>RAG Specialist</h3>
+      <p>Semantic search over persistent FAISS. Returns answers with source attribution (document name + chunk).</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">📊</div>
+      <h3>Analytics Agent</h3>
+      <p>Calls both SQL and RAG agents sequentially. Merges quantitative data with policy context for hybrid insights.</p>
+    </div>
+  </div>
+
+  <div class="diagram-box">
+    <div class="diagram-label">Document Ingestion Pipeline</div>
+    <div class="mermaid">
+flowchart LR
+    A["documents/<br/>PDF · TXT"] --> B["DocumentLoader<br/>PyPDFLoader / TextLoader"]
+    B --> C["Text Splitter<br/>chunk=500 overlap=100"]
+    C --> D["Add Metadata<br/>source · doc_type"]
+    D --> E["Gemini Embeddings<br/>gemini-embedding-2"]
+    E --> F["FAISS VectorStore"]
+    F --> G["Persist to Disk<br/>faiss_index/"]
+    </div>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- CONFIG TABLE -->
+<div class="section">
+  <div class="section-label"><div class="section-num">5</div><h2>Configuration Reference</h2></div>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Constant</th><th>Value</th><th>Description</th></tr></thead>
+      <tbody>
+        <tr><td><code>LLM_MODEL</code></td><td><code>gemini-2.0-flash</code></td><td>Primary LLM for all agents</td></tr>
+        <tr><td><code>EMBEDDING_MODEL</code></td><td><code>models/gemini-embedding-2</code></td><td>Embedding model for FAISS</td></tr>
+        <tr><td><code>CHUNK_SIZE</code></td><td><code>500</code></td><td>Text splitter chunk size (tokens)</td></tr>
+        <tr><td><code>CHUNK_OVERLAP</code></td><td><code>100</code></td><td>Overlap between chunks</td></tr>
+        <tr><td><code>RETRIEVER_K</code></td><td><code>3</code></td><td>Top-K results from FAISS</td></tr>
+        <tr><td><code>MEMORY_WINDOW</code></td><td><code>10</code></td><td>Chat messages retained in context</td></tr>
+        <tr><td><code>FAISS_INDEX_PATH</code></td><td><code>faiss_index/</code></td><td>Persistent vector store location</td></tr>
+        <tr><td><code>DOCUMENTS_PATH</code></td><td><code>documents/</code></td><td>Source documents directory</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- ROADMAP -->
+<div class="section" id="roadmap">
+  <div class="section-label"><div class="section-num">6</div><h2>Implementation Roadmap</h2></div>
+  <div class="phases">
+    <div class="phase">
+      <div class="phase-num ph1">1</div>
+      <div>
+        <h3>Phase 1 — Foundation</h3>
+        <p>Config constants, expanded SQLite schema (6 tables, 20 employees), 4 enterprise policy documents.</p>
+        <div class="phase-files">
+          <span class="file-badge">core/config.py</span>
+          <span class="file-badge">database/setup_db.py</span>
+          <span class="file-badge">documents/*.txt</span>
+        </div>
+      </div>
+    </div>
+    <div class="phase">
+      <div class="phase-num ph2">2</div>
+      <div>
+        <h3>Phase 2 — Data Layer</h3>
+        <p>Document loader (PDF+TXT), persistent FAISS manager (build/load/add), SQL toolkit wrapper.</p>
+        <div class="phase-files">
+          <span class="file-badge">data/document_loader.py</span>
+          <span class="file-badge">data/vector_store.py</span>
+          <span class="file-badge">data/sql_toolkit.py</span>
+        </div>
+      </div>
+    </div>
+    <div class="phase">
+      <div class="phase-num ph3">3</div>
+      <div>
+        <h3>Phase 3 — Agent Layer</h3>
+        <p>SQL specialist, RAG specialist, Analytics agent, LangGraph Supervisor router with typed state.</p>
+        <div class="phase-files">
+          <span class="file-badge">agents/sql_agent.py</span>
+          <span class="file-badge">agents/rag_agent.py</span>
+          <span class="file-badge">agents/analytics_agent.py</span>
+          <span class="file-badge">agents/supervisor.py</span>
+        </div>
+      </div>
+    </div>
+    <div class="phase">
+      <div class="phase-num ph4">4</div>
+      <div>
+        <h3>Phase 4 — Frontend</h3>
+        <p>Conversation memory, advanced Streamlit UI with sidebar stats, trace timeline, document uploader.</p>
+        <div class="phase-files">
+          <span class="file-badge">core/memory.py</span>
+          <span class="file-badge">app.py</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- DESIGN DECISIONS -->
+<div class="section">
+  <div class="section-label"><div class="section-num">7</div><h2>Key Design Decisions</h2></div>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Decision</th><th>Rationale</th></tr></thead>
+      <tbody class="decision-row">
+        <tr><td>Persistent FAISS over in-memory</td><td>Avoid re-embedding on every app restart → saves API quota & startup time</td></tr>
+        <tr><td>Separate document files over inline strings</td><td>Realistic enterprise scenario; enables PDF upload and incremental ingestion</td></tr>
+        <tr><td>Multi-agent over single ReAct</td><td>Separation of concerns; each agent is an expert at one thing</td></tr>
+        <tr><td>Supervisor pattern over sequential chain</td><td>Dynamic routing handles unknown query types gracefully</td></tr>
+        <tr><td>Sliding window memory over full history</td><td>Prevents token overflow while keeping relevant context</td></tr>
+        <tr><td>Metadata on FAISS chunks</td><td>Source attribution in RAG responses (document name + section)</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<footer>
+  🏢 Enterprise Knowledge Orchestrator v2.0 &nbsp;·&nbsp; Architecture Document &nbsp;·&nbsp; May 2026
+</footer>
+
+<script>
+  mermaid.initialize({
+    startOnLoad: true,
+    theme: 'dark',
+    themeVariables: {
+      primaryColor: '#6366f1',
+      primaryTextColor: '#e2e8f0',
+      primaryBorderColor: '#4f46e5',
+      lineColor: '#94a3b8',
+      secondaryColor: '#1a2235',
+      tertiaryColor: '#111827',
+      background: '#0a0e1a',
+      mainBkg: '#111827',
+      nodeBorder: '#1e293b',
+      clusterBkg: '#1a2235',
+      titleColor: '#e2e8f0',
+      edgeLabelBackground: '#1a2235',
+      actorBkg: '#1a2235',
+      actorBorder: '#6366f1',
+      actorTextColor: '#e2e8f0',
+      signalColor: '#94a3b8',
+      signalTextColor: '#e2e8f0'
+    }
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,26 @@
+INFORMATION SECURITY HANDBOOK 2026
+
+SECTION 1: DATA CLASSIFICATION
+All company data is classified into four levels:
+- PUBLIC: Marketing materials, public website content. No restrictions.
+- INTERNAL: General business communications, policies, procedures. Share only with employees.
+- CONFIDENTIAL: Financial data, employee records, client contracts, source code. Access on need-to-know basis.
+- RESTRICTED: Trade secrets, M&A activity, executive compensation. C-suite and designated personnel only.
+
+SECTION 2: PASSWORD POLICY
+Minimum password length: 14 characters. Must include uppercase, lowercase, numbers, and special characters. Passwords must be changed every 90 days. Password reuse: last 12 passwords cannot be reused. Use of a company-approved password manager (1Password or Bitwarden) is mandatory. Never share passwords with colleagues, IT, or anyone else.
+
+SECTION 3: TWO-FACTOR AUTHENTICATION (2FA)
+2FA is mandatory for all company accounts including email, VPN, code repositories, and cloud platforms. Approved 2FA methods: authenticator apps (Google Authenticator, Authy), hardware keys (YubiKey). SMS-based 2FA is not permitted due to SIM-swapping risks.
+
+SECTION 4: DEVICE SECURITY
+All company devices must have full-disk encryption enabled (BitLocker for Windows, FileVault for Mac). Devices must auto-lock after 5 minutes of inactivity. Screen lock is required when leaving a device unattended. Lost or stolen devices must be reported to IT within 1 hour.
+
+SECTION 5: INCIDENT RESPONSE
+Security incidents must be reported immediately to security@corp.com and your direct manager. Do NOT attempt to investigate a breach yourself. Common incidents: phishing emails, unauthorized access, data leaks, malware. Estimated response times: Critical (data breach) — 1 hour. High (active attack) — 4 hours. Medium (suspicious activity) — 24 hours.
+
+SECTION 6: BRING YOUR OWN DEVICE (BYOD)
+Personal devices may access company email and Slack only. Personal devices must have a passcode/PIN and be encrypted. Company data must not be stored locally on personal devices. IT reserves the right to remotely wipe company data from personal devices.
+
+SECTION 7: ACCEPTABLE USE
+Company systems are for business use. Limited personal use is acceptable but must not interfere with work. Prohibited: accessing illegal content, cryptocurrency mining, running personal businesses, installing unlicensed software. All activity on company networks is monitored.

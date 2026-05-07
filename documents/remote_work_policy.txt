@@ -1,0 +1,22 @@
+REMOTE WORK POLICY 2026
+
+SECTION 1: ELIGIBILITY
+Employees must complete a minimum of 6 months of full-time employment before becoming eligible for remote work. New hires are expected to work from the office full-time during their first 6 months. Employees on a Performance Improvement Plan (PIP) may have remote work privileges temporarily suspended.
+
+SECTION 2: SCHEDULE & DAYS
+Eligible employees may work remotely up to 3 days per week. At least 2 days per week must be spent in the office. Managers may require additional in-office days during critical project phases, quarterly planning, or team offsites. Remote work days must be communicated to your manager at the start of each week.
+
+SECTION 3: HOME OFFICE REQUIREMENTS
+Employees must have a dedicated, quiet workspace free from distractions. A stable internet connection of at least 25 Mbps download is required. Employees are responsible for maintaining their home office environment to a professional standard. The company is not liable for home office injuries — employees must adhere to ergonomic best practices.
+
+SECTION 4: EQUIPMENT & SECURITY
+Company-issued laptops must be used for all work. VPN connection is mandatory when accessing company systems remotely. Employees must not use public Wi-Fi without VPN. Two-factor authentication (2FA) must be enabled on all company accounts. Company equipment is not to be used by other household members.
+
+SECTION 5: CORE HOURS & AVAILABILITY
+Core collaboration hours are 10:00 AM to 3:00 PM in the employee's primary work location timezone. Employees must be reachable via Slack or phone during core hours. Video camera is required to be on during team meetings. Response time SLA: reply to messages within 2 hours during core hours.
+
+SECTION 6: INTERNATIONAL REMOTE WORK
+Remote work from a different country requires HR and Legal approval at least 4 weeks in advance. Approved international remote work is limited to 30 consecutive days per calendar year. Tax and legal implications are the employee's responsibility for stays over 30 days.
+
+SECTION 7: POLICY VIOLATIONS
+First violation: Written warning. Second violation: Loss of remote work privileges for 90 days. Third violation: Further disciplinary action up to and including termination.
